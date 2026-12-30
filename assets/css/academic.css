@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Chenbo Yan — Academic Homepage (Unified Liquid Glass Sheet · Minimalist)
-   One calm glass canvas + edge-to-edge frosted bar · Zero box clutter
+   Chenbo Yan — Academic Homepage (Unified Liquid Glass · Widescreen Adaptive)
+   One calm glass canvas · Sticky profile rail on widescreen · Zero box clutter
    ========================================================================== */
 
 :root {
@@ -70,7 +70,8 @@
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "PingFang SC", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
-  --max-w: 960px;
+  /* Fluid widescreen container width */
+  --max-w: clamp(960px, 88vw, 1360px);
 }
 
 [data-theme="dark"] {
@@ -143,7 +144,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 78px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -161,7 +162,7 @@ body {
   transition: background-color 0.3s ease, color 0.25s ease;
 }
 
-/* ---------- Luminous Ambient Orbs Behind Liquid Glass ---------- */
+/* ---------- Luminous Ambient Orbs Behind Liquid Glass (Fluid for Ultrawide) ---------- */
 .liquid-backdrop {
   position: fixed;
   inset: 0;
@@ -173,33 +174,33 @@ body {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(74px);
+  filter: blur(84px);
   opacity: 0.90;
   will-change: transform;
 }
 
 .orb-1 {
-  width: 560px;
-  height: 560px;
-  top: -160px;
-  left: -100px;
+  width: clamp(520px, 44vw, 900px);
+  height: clamp(520px, 44vw, 900px);
+  top: -16%;
+  left: -8%;
   background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
   animation: orbFloat1 22s ease-in-out infinite alternate;
 }
 
 .orb-2 {
-  width: 520px;
-  height: 520px;
-  top: 20%;
-  right: -130px;
+  width: clamp(480px, 40vw, 840px);
+  height: clamp(480px, 40vw, 840px);
+  top: 16%;
+  right: -10%;
   background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
   animation: orbFloat2 26s ease-in-out infinite alternate;
 }
 
 .orb-3 {
-  width: 540px;
-  height: 540px;
-  bottom: -180px;
+  width: clamp(500px, 42vw, 860px);
+  height: clamp(500px, 42vw, 860px);
+  bottom: -22%;
   left: 28%;
   background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
   animation: orbFloat3 24s ease-in-out infinite alternate;
@@ -234,7 +235,7 @@ a:hover {
   color: var(--accent-hover);
 }
 
-/* ---------- Edge-to-Edge Frosted Topbar (No Floating Pill Box) ---------- */
+/* ---------- Edge-to-Edge Frosted Topbar ---------- */
 .topbar {
   position: sticky;
   top: 0;
@@ -249,7 +250,7 @@ a:hover {
   max-width: var(--max-w);
   margin: 0 auto;
   height: 56px;
-  padding: 0 24px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -279,7 +280,7 @@ a:hover {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
 }
 
 .nav-links a {
@@ -337,22 +338,28 @@ a:hover {
   color: var(--text-primary);
 }
 
-/* ---------- Main Container & Single Unified Liquid Glass Sheet ---------- */
+/* ---------- Main Container & Single Unified Widescreen Liquid Glass Sheet ---------- */
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 28px 20px 56px;
+  padding: 28px 28px 56px;
 }
 
 .glass-sheet {
   position: relative;
   isolation: isolate;
-  padding: 42px 46px 40px;
+  padding: 46px 52px 44px;
   border-radius: var(--radius-xl);
   background: var(--sheet-bg);
   box-shadow: var(--sheet-shadow), var(--sheet-specular);
   backdrop-filter: blur(26px) saturate(210%) brightness(1.03);
   -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.03);
+
+  /* Widescreen 2-column architectural split: Sticky Profile Rail + Editorial Content */
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 52px;
+  align-items: start;
 }
 
 .glass-sheet::before {
@@ -375,7 +382,7 @@ a:hover {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    420px circle at var(--mx, 20%) var(--my, 0%),
+    460px circle at var(--mx, 20%) var(--my, 0%),
     var(--sheet-glint),
     transparent 64%
   );
@@ -394,18 +401,20 @@ a:hover {
   z-index: 3;
 }
 
-/* ---------- Hero / Biography ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
-  gap: 34px;
-  align-items: start;
-  padding-bottom: 34px;
+/* ---------- Left Sticky Profile Rail (Widescreen) ---------- */
+.profile-rail {
+  position: sticky;
+  top: 88px;
+  padding-right: 40px;
+  border-right: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .avatar-frame {
-  width: 184px;
-  height: 206px;
+  width: 196px;
+  height: 218px;
   border-radius: 20px;
   padding: 5px;
   background: rgba(255, 255, 255, 0.55);
@@ -426,7 +435,7 @@ a:hover {
   display: block;
 }
 
-.hero-body {
+.profile-identity {
   min-width: 0;
 }
 
@@ -434,14 +443,14 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px 12px;
-  margin: 0 0 6px;
+  gap: 6px 10px;
+  margin: 0 0 8px;
 }
 
 .hero-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 31px;
+  font-size: 29px;
   font-weight: 720;
   letter-spacing: -0.025em;
   line-height: 1.18;
@@ -449,47 +458,35 @@ a:hover {
 }
 
 .hero-name-cn {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
 
 .hero-role {
-  margin: 0 0 15px;
-  font-size: 14.5px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
   font-weight: 500;
   color: var(--text-muted);
 }
 
-.hero-bio {
-  margin: 0 0 14px;
-  color: var(--text-secondary);
-  font-size: 15.2px;
-  line-height: 1.76;
-}
-
-.hero-bio a {
-  font-weight: 560;
-  border-bottom: 1px solid var(--accent-border);
-  padding-bottom: 1px;
-}
-
-.hero-bio a:hover {
-  border-bottom-color: var(--accent);
-}
-
 .interests-line {
   margin: 0 0 18px;
-  font-size: 13.6px;
+  font-size: 13.4px;
   line-height: 1.65;
   color: var(--text-muted);
 }
 
 .interests-label {
-  font-weight: 640;
+  display: block;
+  font-size: 11.5px;
+  font-weight: 680;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--text-primary);
-  margin-right: 8px;
+  margin-bottom: 4px;
 }
 
 .contact-row {
@@ -543,23 +540,49 @@ a:hover {
   color: var(--accent);
 }
 
-/* ---------- Sheet Sections (Hairline Dividers Instead of Nested Boxes) ---------- */
-.sheet-section {
-  padding-top: 32px;
+/* ---------- Right Editorial Content Flow ---------- */
+.content-flow {
+  min-width: 0;
+}
+
+.content-section {
+  padding-top: 30px;
   border-top: 1px solid var(--divider);
 }
 
-.sheet-section + .sheet-section {
-  margin-top: 32px;
+.content-section + .content-section {
+  margin-top: 30px;
+}
+
+.content-section--first {
+  padding-top: 0;
+  border-top: none;
 }
 
 .section-title {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-family: var(--font-display);
   font-size: 19.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-primary);
+}
+
+.hero-bio {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+
+.hero-bio a {
+  font-weight: 560;
+  border-bottom: 1px solid var(--accent-border);
+  padding-bottom: 1px;
+}
+
+.hero-bio a:hover {
+  border-bottom-color: var(--accent);
 }
 
 /* ---------- Publications Editorial List ---------- */
@@ -569,7 +592,7 @@ a:hover {
 }
 
 .pub-item {
-  padding: 18px 14px;
+  padding: 17px 14px;
   margin: 0 -14px;
   border-radius: 14px;
   transition: background-color 0.18s ease;
@@ -755,8 +778,8 @@ a:hover {
 /* ---------- Education & Service Two-Column Section ---------- */
 .two-col {
   display: grid;
-  grid-template-columns: 1.32fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 38px;
   align-items: start;
 }
 
@@ -840,14 +863,14 @@ a:hover {
   border-bottom-color: var(--accent);
 }
 
-/* Service List (Flat, Clean Rows — Zero Nested Boxes) */
+/* Service List (Flat, Clean Rows) */
 .service-sub {
   font-size: 12px;
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin: -6px 0 14px;
+  margin: -6px 0 12px;
 }
 
 .service-list {
@@ -944,17 +967,68 @@ a:hover {
   transform: translateX(-50%) translateY(0);
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- Ultrawide (>= 1600px) ---------- */
+@media (min-width: 1600px) {
+  :root {
+    --max-w: min(1480px, 84vw);
+  }
+
+  .glass-sheet {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 64px;
+    padding: 52px 60px 48px;
+  }
+
+  .profile-rail {
+    padding-right: 48px;
+  }
+
+  .avatar-frame {
+    width: 212px;
+    height: 236px;
+  }
+}
+
+/* ---------- Standard Laptop / Tablet (<= 1080px): Stack Profile Above Flow ---------- */
+@media (max-width: 1080px) {
+  :root {
+    --max-w: 940px;
+  }
+
+  .glass-sheet {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 36px 34px 34px;
+  }
+
+  .profile-rail {
+    position: static;
+    padding-right: 0;
+    padding-bottom: 28px;
+    border-right: none;
+    border-bottom: 1px solid var(--divider);
+    display: grid;
+    grid-template-columns: 172px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .avatar-frame {
+    width: 172px;
+    height: 192px;
+  }
+}
+
 @media (max-width: 820px) {
   .glass-sheet {
-    padding: 30px 24px 28px;
+    padding: 28px 22px 26px;
     border-radius: 22px;
   }
 
-  .hero {
+  .profile-rail {
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding-bottom: 28px;
+    gap: 18px;
+    padding-bottom: 24px;
   }
 
   .avatar-frame {
@@ -969,7 +1043,7 @@ a:hover {
 
   .two-col {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 28px;
   }
 }
 
@@ -988,7 +1062,7 @@ a:hover {
   }
 
   .glass-sheet {
-    padding: 24px 18px 22px;
+    padding: 22px 18px 20px;
   }
 
   .hero-name {
